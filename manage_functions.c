@@ -35,3 +35,16 @@ int handle_format(char format, va_list *args)
 	if (p == -1)
 		return (-1);
 	}
+	else	/* Handle unknown conversions */
+	{
+		p = print_char('%');
+		if (p == -1)
+			return (-1);
+		p = print_char(format);
+		if (p == -1)
+			return (-1);
+		else
+			return (2);
+	}
+	return (p);
+}
