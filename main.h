@@ -9,6 +9,8 @@
 int _printf(const char *format, ...);
 /* Format conversion handler */
 int handle_format(char format, va_list *args);
+/* Character and string printing functions */
+int print_char(char c);
 
 
 #endif/* MAIN_H */
