@@ -9,3 +9,11 @@
  */
 int handle_format(char format, va_list *args)
 {
+	int p;
+
+	if (format == 'c')		/* Handle %c */
+	{
+		p = print_char(va_arg(*args, int));
+		if (p == -1)
+			return (-1);
+	}
