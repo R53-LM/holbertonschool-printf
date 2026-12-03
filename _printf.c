@@ -8,3 +8,8 @@
  */
 int _printf(const char *format, ...)
 {
+	va_list args;
+	int i, compteur = 0, t;
+
+	if (format == NULL)
+		return (-1);
