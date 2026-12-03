@@ -14,6 +14,7 @@ int print_char(char c);
 int print_string(const char *str);
 /* Number printing functions */
 int print_unsigned_number(unsigned int n);
+int print_signed_number(int n);
 
 
 #endif/* MAIN_H */
