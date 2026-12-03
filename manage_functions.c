@@ -17,3 +17,9 @@ int handle_format(char format, va_list *args)
 		if (p == -1)
 			return (-1);
 	}
+	else if (format == 's')		/* Handle %s */
+	{
+		p = print_string(va_arg(*args, char *));
+		if (p == -1)
+			return (-1);
+	}
