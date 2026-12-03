@@ -23,3 +23,9 @@ int handle_format(char format, va_list *args)
 		if (p == -1)
 			return (-1);
 	}
+	else if (format == '%')		/* Handle %% */
+	{
+		p = print_char('%');
+		if (p == -1)
+			return (-1);
+	}
