@@ -17,6 +17,7 @@ int print_char(char c)
 	else
 		return (-1);
 }
+
 /**
  * print_string - Print a string
  * @str: Pointer to point a string
