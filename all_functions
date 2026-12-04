@@ -79,3 +79,31 @@ int print_unsigned_number(unsigned int n)
 	}
 	return (counter);
 }
+
+/**
+ * print_signed_number - Prints a signed integer
+ * @n: Signed integer to print
+ *
+ * Return: Number of characters printed, or -1 if an error occurs.
+ */
+int print_signed_number(int n)
+{
+	unsigned int m;
+	int pc, pun, counter = 0;
+
+	m = (unsigned int)n;
+	if (n < 0)
+	{
+		pc = print_char('-');
+		if (pc != 1)
+			return (-1);
+		counter++;
+		m = -m;
+	}
+	pun = print_unsigned_number(m);
+	if (pun == -1)
+		return (-1);
+
+	counter += pun;
+	return (counter);
+}
