@@ -26,3 +26,23 @@ int _printf(const char *format, ...)
 			}
 			compteur++;
 		}
+		else
+		{
+			if (format[i + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+			else
+			{
+				t = handle_format(format[i + 1], &args);
+				if (t == -1)
+				{
+					va_end(args);
+					return (-1);
+				}
+				compteur += t;
+				i++;
+			}
+		}
+	}
