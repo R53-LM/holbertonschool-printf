@@ -1,1 +1,41 @@
 #include "main.h"
+
+/**
+ * print_char - prints a character
+ * @c: character to print
+ *
+ * Return: 1 if successful, -1 if failed
+ */
+int print_char(char c)
+{
+	ssize_t w;
+
+	w = write(1, &c, 1);
+	/* Checks whether a byte has been written successfully. */
+	if (w == 1)
+		return (1);
+	else
+		return (-1);
+}
+/**
+ * print_string - Print a string
+ * @str: Pointer to point a string
+ *
+ * Return: Number of characters printed, or -1 on error
+ */
+int print_string(const char *str)
+{
+	int j = 0;
+	int pc;
+
+	if (str == NULL)
+		str = "(null)";
+	while (str[j] != '\0')
+	{
+		pc = print_char(str[j]);
+		if (pc != 1)
+			return (-1);
+		j++;
+	}
+	return (j);
+}
